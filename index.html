@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أيمن العيدروس | طالب تقنيات المعلومات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #060d18;
+            --card-bg: #0c1829;
+            --card-border: #172a45;
+            --primary: #00b4ff;
+            --primary-glow: rgba(0, 180, 255, 0.35);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+        }
+
+        body.light-mode {
+            --bg-dark: #f0f4f8;
+            --card-bg: #ffffff;
+            --card-border: #cbd5e1;
+            --primary: #0284c7;
+            --primary-glow: rgba(2, 132, 199, 0.2);
+            --text-main: #0f172a;
+            --text-muted: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        .en {
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(6, 13, 24, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.light-mode header {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .logo-box {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .logo-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .logo-title span {
+            color: var(--primary);
+        }
+
+        .logo-sub {
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--primary);
+        }
+
+        /* Mobile Nav Drawer */
+        .nav-menu {
+            display: none;
+            position: fixed;
+            top: 72px;
+            right: 20px;
+            left: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-menu.active {
+            display: flex;
+        }
+
+        .nav-menu a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(0, 180, 255, 0.1);
+            color: var(--primary);
+        }
+
+        /* Container */
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 25px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 25px var(--primary-glow), inset 0 0 20px var(--primary-glow);
+        }
+
+        .avatar-img {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 3px solid var(--bg-dark);
+            z-index: 2;
+        }
+
+        .badge-icon {
+            position: absolute;
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            z-index: 3;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .badge-top-right { top: 5px; right: 5px; }
+        .badge-bottom-left { bottom: 15px; left: -5px; }
+        .badge-bottom { bottom: -15px; left: 50%; transform: translateX(-50%); }
+
+        .welcome-text {
+            color: var(--primary);
+            font-size: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 8px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .hero-role {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .hero-role-en {
+            color: var(--primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            max-width: 550px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 260px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #0099ff, #00c6ff);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--primary-glow);
+            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 180, 255, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid var(--primary);
+            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 180, 255, 0.1);
+        }
+
+        /* Live Clock Card */
+        .clock-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 15px 25px;
+            max-width: 280px;
+            margin: 0 auto 25px;
+            text-align: center;
+        }
+
+        .clock-time {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .clock-date {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Tags Ticker */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 15px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+
+        .tech-tags span {
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        /* Cards & Sections */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--primary);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .section-line {
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            margin: 0 auto 25px;
+            border-radius: 2px;
+        }
+
+        /* About Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .info-box-label {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .info-box-val {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Skills Progress */
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .skill-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .skill-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .skill-desc {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            direction: ltr;
+        }
+
+        body.light-mode .progress-bg {
+            background: #e2e8f0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0088ff, #00d4ff);
+            border-radius: 10px;
+        }
+
+        /* Contact Form */
+        .contact-sub {
+            text-align: center;
+            color: var(--primary);
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .contact-desc {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .direct-contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .direct-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(0, 180, 255, 0.08);
+            border: 1px solid var(--card-border);
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .direct-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            background: var(--bg-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 14px;
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin: 20px 0;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--primary-glow);
+            z-index: 900;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-controls">
+            <button class="icon-btn" onclick="toggleMenu()" aria-label="القائمة">☰</button>
+            <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" aria-label="تغيير المظهر">🌙</button>
+        </div>
+        <div class="logo-box">
+            <div class="logo-title">AYMAN <span>AL-AIDAROOS</span></div>
+            <div class="logo-sub">IT STUDENT</div>
+        </div>
+    </header>
+
+    <!-- Navigation Drawer -->
+    <nav class="nav-menu" id="navMenu">
+        <a href="#home" onclick="toggleMenu()">الرئيسية</a>
+        <a href="#about" onclick="toggleMenu()">من أنا</a>
+        <a href="#major" onclick="toggleMenu()">تخصصي الجامعي</a>
+        <a href="#skills" onclick="toggleMenu()">مهاراتي</a>
+        <a href="#contact" onclick="toggleMenu()">تواصل معي</a>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="avatar-wrapper">
+                <div class="avatar-ring"></div>
+                <!-- ضع صورتك بنفس الاسم profile.jpg في نفس مجلد الموقع -->
+                <img src="profile.jpg" alt="أيمن العيدروس" class="avatar-img" onerror="this.src='https://ui-avatars.com/api/?name=Ayman+Alaidaroos&background=0c1829&color=00b4ff&size=200'">
+                <div class="badge-icon badge-top-right">💻</div>
+                <div class="badge-icon badge-bottom-left">🌐</div>
+                <div class="badge-icon badge-bottom">⚡</div>
+            </div>
+
+            <div class="welcome-text">مرحباً بك في موقعي الشخصي</div>
+            <h1>أنا <span>أيمن العيدروس</span></h1>
+            <div class="hero-role">طالب تقنيات المعلومات</div>
+            <div class="hero-role-en en">INFORMATION TECHNOLOGY STUDENT</div>
+
+            <p class="hero-desc">
+                شغوف بالتكنولوجيا والبرمجة وتطوير الأنظمة، مهتم بعالم الشبكات وقواعد البيانات والأمن السيبراني. أتعلم اليوم لأصنع حلول المستقبل.
+            </p>
+
+            <div class="btn-group">
+                <a href="#about" class="btn-primary">اكتشف المزيد</a>
+                <a href="#skills" class="btn-outline">شاهد مهاراتي</a>
+            </div>
+
+            <!-- Live Clock -->
+            <div class="clock-card">
+                <div class="clock-time" id="liveClock">00:00:00</div>
+                <div class="clock-date" id="liveDate">جاري تحميل التاريخ...</div>
+            </div>
+
+            <!-- Tech Strip -->
+            <div class="tech-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>PHP</span>
+                <span>C++</span>
+                <span>SQL</span>
+                <span>NETWORKING</span>
+                <span>LINUX</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="card">
+                <h2 style="color: var(--primary); font-size: 24px; margin-bottom: 5px;">أيمن العيدروس</h2>
+                <h4 style="margin-bottom: 15px; font-size: 16px;">طالب جامعي في تخصص تقنيات المعلومات</h4>
+                <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+                    أنا أيمن العيدروس، طالب جامعي في تخصص تقنيات المعلومات (Information Technology). أهتم بمجالات البرمجة وتطوير المواقع الإلكترونية وشبكات الحاسوب وقواعد البيانات. أسعى إلى تطوير مهاراتي التقنية واكتساب الخبرة العملية من خلال تنفيذ المشاريع والتطبيقات. أؤمن بأن التكنولوجيا هي لغة المستقبل، وأن التعلم المستمر هو طريق النجاح.
+                </p>
+                <a href="#contact" class="btn-primary">تواصل معي</a>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <div class="info-box-label">الاسم</div>
+                    <div class="info-box-val">أيمن العيدروس</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-label">التخصص</div>
+                    <div class="info-box-val">تقنيات المعلومات</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-label">المجال</div>
+                    <div class="info-box-val">تكنولوجيا المعلومات</div>
+                </div>
+                <div class="info-box">
+                    <div class="info-box-label">الهدف</div>
+                    <div class="info-box-val">مطور تقني محترف</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Major Section -->
+        <section id="major" style="margin-top: 40px;">
+            <h2 class="section-title">تخصصي الجامعي</h2>
+            <div class="section-line"></div>
+
+            <div class="card" style="text-align: center; border-color: var(--primary);">
+                <div style="font-size: 40px; margin-bottom: 10px;">🎓</div>
+                <h3 style="color: var(--primary); font-size: 22px; margin-bottom: 5px;">تقنيات المعلومات</h3>
+                <div class="en" style="color: var(--primary); font-size: 12px; margin-bottom: 15px;">INFORMATION TECHNOLOGY</div>
+                <p style="color: var(--text-muted); font-size: 14px;">
+                    تخصص يهتم بتكنولوجيا الحاسوب والأنظمة والشبكات وقواعد البيانات والبرمجيات، واستخدام التقنيات الحديثة لتطوير الحلول الرقمية وإدارة المعلومات.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" style="margin-top: 40px;">
+            <h2 class="section-title">مهاراتي التقنية</h2>
+            <div class="section-line"></div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+                <div class="skill-name">HTML</div>
+                <div class="skill-desc">بناء صفحات ومواقع الويب</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 90%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+                <div class="skill-name">CSS</div>
+                <div class="skill-desc">تصميم وتنسيق واجهات المواقع</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 85%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">💻</div>
+                <div class="skill-name">C++</div>
+                <div class="skill-desc">البرمجة وحل المشكلات</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 80%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🐘</div>
+                <div class="skill-name">PHP</div>
+                <div class="skill-desc">برمجة وتطوير مواقع الويب</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 75%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🗄️</div>
+                <div class="skill-name">DATABASE</div>
+                <div class="skill-desc">قواعد البيانات و SQL</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 82%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🌍</div>
+                <div class="skill-name">NETWORKING</div>
+                <div class="skill-desc">شبكات الحاسوب والاتصالات</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 78%;"></div></div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon">🔐</div>
+                <div class="skill-name">CYBER SECURITY</div>
+                <div class="skill-desc">أساسيات أمن المعلومات</div>
+                <div class="progress-bg"><div class="progress-fill" style="width: 72%;"></div></div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" style="margin-top: 40px;">
+            <div class="contact-sub en">CONTACT ME</div>
+            <h2 class="section-title">تواصل معي</h2>
+            <div class="section-line"></div>
+            <p class="contact-desc">يسعدني التواصل وتبادل الخبرات التقنية.</p>
+
+            <div class="card">
+                <div class="direct-contact-links">
+                    <a href="tel:+967778415545" class="direct-link">
+                        <span>📞</span>
+                        <span dir="ltr">+967 778 415 545</span>
+                    </a>
+                    <a href="https://wa.me/967778415545" target="_blank" class="direct-link">
+                        <span>💬</span>
+                        <span>واتساب: <span dir="ltr">778415545</span></span>
+                    </a>
+                    <a href="mailto:Ayman778410plmsh@gmail.com" class="direct-link">
+                        <span>✉️</span>
+                        <span class="en" style="font-size: 13px;">Ayman778410plmsh@gmail.com</span>
+                    </a>
+                </div>
+
+                <form onsubmit="sendToWhatsApp(event)">
+                    <div class="form-group">
+                        <input type="text" id="senderName" class="form-control" placeholder="الاسم الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="senderEmail" class="form-control" placeholder="البريد الإلكتروني" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="msgSubject" class="form-control" placeholder="موضوع الرسالة" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="msgBody" class="form-control" placeholder="اكتب رسالتك هنا..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; font-size: 16px;">إرسال الرسالة</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">AYMAN <span>AL-AIDAROOS</span></div>
+        <div style="font-size: 14px; margin-bottom: 4px;">طالب تقنيات المعلومات</div>
+        <div class="en" style="color: var(--primary); font-size: 11px;">INFORMATION TECHNOLOGY STUDENT</div>
+
+        <div class="footer-links">
+            <a href="#home">الرئيسية</a>
+            <a href="#about">من أنا</a>
+            <a href="#skills">مهاراتي</a>
+            <a href="#contact">التواصل</a>
+        </div>
+
+        <div style="color: var(--text-muted); font-size: 13px; margin-top: 10px;">
+            <span dir="ltr">778415545</span> | Ayman778410plmsh@gmail.com
+        </div>
+
+        <div class="copyright">
+            جميع الحقوق محفوظة © 2026<br>
+            AYMAN AL-AIDAROOS
+        </div>
+    </footer>
+
+    <button class="scroll-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="العودة للأعلى">↑</button>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.getElementById('themeBtn');
+            btn.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('liveClock').textContent = now.toLocaleTimeString('ar-YE', timeOptions);
+            document.getElementById('liveDate').textContent = now.toLocaleDateString('ar-YE', dateOptions);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function sendToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const email = document.getElementById('senderEmail').value;
+            const subject = document.getElementById('msgSubject').value;
+            const body = document.getElementById('msgBody').value;
+            const text = `مرحباً أيمن، لدي رسالة من موقعك الشخصي:%0A*الاسم:* ${name}%0A*الإيميل:* ${email}%0A*الموضوع:* ${subject}%0A*الرسالة:* ${body}`;
+            window.open(`https://wa.me/967778415545?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
