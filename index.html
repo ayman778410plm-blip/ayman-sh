@@ -169,6 +169,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
+            border-radius: 50%;
         }
 
         .avatar-ring {
@@ -178,6 +180,7 @@
             border-radius: 50%;
             border: 3px solid var(--primary);
             box-shadow: 0 0 25px var(--primary-glow), inset 0 0 20px var(--primary-glow);
+            pointer-events: none;
         }
 
         .avatar-img {
@@ -185,7 +188,8 @@
             height: 175px;
             border-radius: 50%;
             object-fit: cover;
-            object-position: 50% 0%;
+            object-position: 50% 25%;
+            transform: scale(1.18) translateY(-6%);
             border: 3px solid var(--bg-dark);
             z-index: 2;
         }
@@ -593,7 +597,7 @@
             <div class="avatar-wrapper">
                 <div class="avatar-ring"></div>
                 <!-- ضع صورتك بنفس الاسم profile.jpg في نفس مجلد الموقع -->
-                <img src="profile.jpg" alt="أيمن العيدروس" class="avatar-img" style="object-fit: cover; object-position: 50% 0%;" onerror="this.src='https://ui-avatars.com/api/?name=Ayman+Alaidaroos&background=0c1829&color=00b4ff&size=200'">
+                <img src="profile.jpg" alt="أيمن العيدروس" class="avatar-img" style="object-fit: cover; object-position: 50% 25%; transform: scale(1.18) translateY(-6%);" onerror="this.src='https://ui-avatars.com/api/?name=Ayman+Alaidaroos&background=0c1829&color=00b4ff&size=200'">
                 <div class="badge-icon badge-top-right">💻</div>
                 <div class="badge-icon badge-bottom-left">🌐</div>
                 <div class="badge-icon badge-bottom">⚡</div>
@@ -832,3 +836,4 @@
     </script>
 </body>
 </html>
+
